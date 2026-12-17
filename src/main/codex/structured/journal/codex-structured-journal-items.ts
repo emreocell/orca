@@ -45,6 +45,7 @@ import {
 } from '../../../native-chat/agent-session-journal/item-lifecycle/journal-reasoning-row'
 import type { CodexRowAttribution } from '../background-work/codex-subagent-linkage'
 import { codexFileChangeApprovalDetail } from '../prompts/codex-file-change-approval-detail'
+import { codexStreamedReplyEnd } from './codex-streamed-reply-end'
 
 export class CodexJournalItems {
   readonly ordinals = new CodexTurnOrdinals()
@@ -97,11 +98,15 @@ export class CodexJournalItems {
       typeof event.params === 'object' && event.params !== null
         ? (event.params as Record<string, unknown>)
         : {}
-    const item = readCodexThreadItem(params.item)
-    if (!item) {
+    const read = readCodexThreadItem(params.item)
+    if (!read) {
       return { handled: false }
     }
     const turnId = readCodexTurnId(event.params) ?? this.activeTurn(event.threadId)
+    const item =
+      source === 'live' && event.method === 'item/completed'
+        ? codexStreamedReplyEnd(this.activeItems, event.threadId, turnId, read)
+        : read
     // A running tool keeps the row it streams to (a seeded one's own, even once out of the cache).
     const tracked = this.activeItems.get(codexStructuredItemKey(event.threadId, item.id))?.identity
     const identity =

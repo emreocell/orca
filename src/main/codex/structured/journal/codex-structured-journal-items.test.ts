@@ -51,6 +51,51 @@ it('keeps a reply whose item id a provider reuses in a later turn as its own row
   expect(bodyJson('codex:t:turn-b:1')).toContain('second answer')
 })
 
+it('settles a streamed reply on its own row when Codex completes it under another id', () => {
+  const rows = new Map<string, unknown>()
+  const translator = createCodexJournalTranslator({
+    sink: {
+      appendItem: (identity, body) => rows.set(agentJournalItemKey(identity), body),
+      appendTombstone: () => {},
+      publish: () => {}
+    }
+  })
+  const send = (method: string, params: Record<string, unknown>): void => {
+    translator.handle({ type: 'notification', sessionId: 's', threadId: 't', method, params })
+  }
+  const turnId = 'turn-a'
+  send('turn/started', { threadId: 't', turn: { id: turnId } })
+  send('item/completed', {
+    threadId: 't',
+    turnId,
+    item: { type: 'userMessage', id: 'user', content: [] }
+  })
+  // A gateway that sends no item ids: Codex mints one id for the streamed item, another at its end.
+  for (const [streamed, completed, text] of [
+    ['msg_a', 'msg_b', 'first answer'],
+    ['msg_c', 'msg_d', 'second answer']
+  ]) {
+    send('item/started', {
+      threadId: 't',
+      turnId,
+      item: { type: 'agentMessage', id: streamed, text: '' }
+    })
+    send('item/agentMessage/delta', { threadId: 't', turnId, itemId: streamed, delta: text })
+    send('item/completed', {
+      threadId: 't',
+      turnId,
+      item: { type: 'agentMessage', id: completed, text }
+    })
+  }
+  send('turn/completed', { threadId: 't', turn: { id: turnId, status: 'completed' } })
+  translator.flush()
+
+  // One row per reply, numbered as history import numbers Codex's saved messages.
+  expect([...rows.keys()]).toEqual(['codex:t:turn-a:1', 'codex:t:turn-a:2'])
+  expect(JSON.stringify(rows.get('codex:t:turn-a:1'))).toContain('first answer')
+  expect(JSON.stringify(rows.get('codex:t:turn-a:2'))).toContain('second answer')
+})
+
 it('journals Codex throttles as provider unavailability and quota errors as usage limits', () => {
   const rows: AgentJournalStatusItem[] = []
   const failures = new CodexTurnFailures({
