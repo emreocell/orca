@@ -32,6 +32,19 @@ export function parseBotToolPaste(source: string, platform: NodeJS.Platform): Bo
     env,
     rest: [command, ...args]
   } = extractLeadingEnvAssignments(parsed.tokens)
+  const commandIndex = parsed.tokens.length - args.length - 1
+  // Servers start without a shell; only the launcher expands a leading ~ in the command itself.
+  const unexpandedHome = parsed.spans.some((span, index) => {
+    const raw = text.slice(span.start, span.end)
+    return index < commandIndex
+      ? raw[raw.indexOf('=') + 1] === '~'
+      : index > commandIndex && raw.startsWith('~')
+  })
+  if (unexpandedHome) {
+    throw new Error(
+      'Write the full path instead of ~ in arguments and environment values. Orca starts the server without a shell, so ~ is not expanded there.'
+    )
+  }
   const input = {
     name: botToolNameFrom([command, ...args].join(' ')),
     command: command ?? '',
