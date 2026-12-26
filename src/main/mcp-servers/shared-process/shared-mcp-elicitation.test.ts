@@ -36,6 +36,7 @@ function agentRequest(sessionId: string) {
     extra,
     signal: new AbortController().signal
   }
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: track reads only the session id, capabilities, extra and signal.
   return { request: request as never, extra }
 }
 
@@ -71,6 +72,7 @@ describe('ForwardedRequests with a child write refused before it was sent', () =
 
   function forward(forwarded: ForwardedRequests, request: ReturnType<typeof agentRequest>) {
     const reply = forwarded.track(request.request, (watch) =>
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: passOn only sends requests and notifications through extra.
       peer.passOn(toolCall, request.extra as never, undefined, 60_000, watch)
     )
     reply.catch(() => {})
