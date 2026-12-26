@@ -5,6 +5,7 @@ export const CHAT_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['chat', 'rename'],
     summary: 'Rename a chat tab',
+    rootHelp: { section: 'Chats' },
     usage: 'orca chat rename [--session <id>] --name <text> [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'session', 'name'],
     notes: [
@@ -19,6 +20,7 @@ export const CHAT_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['chat', 'focus'],
     summary: 'Ask Orca to show a chat tab',
+    rootHelp: { section: 'Chats' },
     usage: 'orca chat focus [--session <id>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'session'],
     notes: [
