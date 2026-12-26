@@ -11,8 +11,8 @@ import {
   useDeleteOrcaChat,
   useOrcaChatDeleteHostReason
 } from '@/lib/agent-session/chat-deletion/orca-chat-delete'
-import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
-import { isBotGroupMemberSession } from '../../../../../../shared/bots/bot-group'
+import type { ExecutionHostId } from '#shared/execution-host/execution-host'
+import { isBotGroupMemberSession } from '#shared/bots/groups/bot-group'
 
 export function AgentRowDeleteChatItem({
   chat
