@@ -2,7 +2,7 @@ import { useCallback, useMemo } from 'react'
 import {
   deriveComposerAutocomplete,
   type ComposerAutocomplete
-} from '../../../../../../shared/native-chat/input/composer/native-chat-composer-autocomplete'
+} from '#shared/native-chat/input/composer/native-chat-composer-autocomplete'
 
 type AutocompleteInputs = Parameters<typeof deriveComposerAutocomplete>
 

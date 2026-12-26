@@ -2,7 +2,7 @@ import { AtSign, Slash } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
-import type { NativeChatPickerTrigger } from '../../../../../../shared/native-chat/input/composer/native-chat-composer-autocomplete'
+import type { NativeChatPickerTrigger } from '#shared/native-chat/input/composer/native-chat-composer-autocomplete'
 
 /** Opens the `/` command menu or the `@` mention list, as typing its trigger at the caret does. */
 export function NativeChatPickerTriggerButton({

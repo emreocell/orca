@@ -2,7 +2,7 @@ import { useCallback, useMemo, type RefObject } from 'react'
 import {
   insertNativeChatPickerTrigger,
   type NativeChatPickerTrigger
-} from '../../../../../../shared/native-chat/input/composer/native-chat-composer-autocomplete'
+} from '#shared/native-chat/input/composer/native-chat-composer-autocomplete'
 import type { NativeChatComposerInput } from '../editor/native-chat-composer-input'
 import type { NativeChatComposerRoom } from '../native-chat-composer-types'
 import type { NativeChatPickerState } from './use-native-chat-picker-state'
