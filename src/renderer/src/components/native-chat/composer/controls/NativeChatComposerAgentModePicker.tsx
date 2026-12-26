@@ -13,7 +13,7 @@ import type {
   SessionOptionDescriptor,
   SessionOptionSelectChoice,
   SessionOptionsSurface
-} from '../../../../../../shared/native-chat/input/native-chat-session-options'
+} from '#shared/native-chat/input/native-chat-session-options'
 import { runSessionOptionSurfaceCall } from '../../session/options/controls/native-chat-session-option-surface-call'
 import { useNativeChatViewGuard } from '../../pane/ownership/native-chat-view-memory'
 import { useNativeChatPickerFocusReturn } from '../focus/native-chat-picker-focus-return'

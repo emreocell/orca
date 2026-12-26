@@ -2,11 +2,11 @@ import type { SessionConfigOption } from '../generated/acp-protocol.generated'
 import type {
   AgentSessionInteractionMode,
   AgentSessionInteractionModeChoice
-} from '../../../shared/agent-session/options/permissions/agent-session-interaction-mode'
+} from '#shared/agent-session/options/permissions/agent-session-interaction-mode'
 import {
   AGENT_SESSION_INTERACTION_MODE_MAX_LENGTH,
   isAgentSessionInteractionMode
-} from '../../../shared/agent-session/options/permissions/agent-session-interaction-mode'
+} from '#shared/agent-session/options/permissions/agent-session-interaction-mode'
 import { acpSelectChoices } from './acp-select-choices'
 
 type SelectOption = Extract<SessionConfigOption, { type: 'select' }>

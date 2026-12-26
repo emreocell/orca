@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
-import type { AgentSessionStatusSummary } from '../../../../shared/agent-session/agent-session-wire'
-import type { AgentSessionConversationView } from '../../../../shared/agent-session/lifecycle/leases/agent-session-conversation-view'
-import { structuredAgentSessionOptionStamp } from '../../../../shared/agent-session/options/reconciliation/structured-agent-session-option-state'
+import type { AgentSessionStatusSummary } from '#shared/agent-session/agent-session-wire'
+import type { AgentSessionConversationView } from '#shared/agent-session/lifecycle/leases/agent-session-conversation-view'
+import { structuredAgentSessionOptionStamp } from '#shared/agent-session/options/reconciliation/structured-agent-session-option-state'
 import { renamedStructuredStatusSummary } from '../observations/structured-agent-session-status-summary'
 import {
   noteStructuredAgentSessionRuntimeOptions,
