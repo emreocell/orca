@@ -1,4 +1,4 @@
-import { MAIN_WINDOW_KEY } from '../../../shared/window-ownership/window-claims'
+import { MAIN_WINDOW_KEY } from '#shared/window-ownership/window-claims'
 import { appWindows } from '../../window/app-window-registry'
 
 /**

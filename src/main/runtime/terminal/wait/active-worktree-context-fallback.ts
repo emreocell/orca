@@ -10,6 +10,7 @@ import {
 } from '../../../../shared/workspace/identity/workspace-scope'
 import { splitWorktreeIdForFilesystem } from '../../../../shared/worktree/id'
 import { worktreeMetaIdentityKey } from '../../../../shared/worktree/identity'
+import { windowOwns } from '../../session-tabs/person/person-workspace-target'
 
 type WorktreeMetaLabel = { displayName?: string; instanceId?: string; hostId?: ExecutionHostId }
 export type ActiveWorkspaceContext = {
@@ -25,25 +26,47 @@ export type ActiveWorkspaceContext = {
 export type ActiveWorkspaceFocus = { hostId?: ExecutionHostId; workspaceKey: string }
 
 /** The scoped key is set for folder workspaces and remote focus; the legacy id alone misses those. */
-export function activeSessionFocus(
+export function activeSessionWorkspaceId(
   session:
-    | {
-        activeWorkspaceKey?: string | null
-        activeWorktreeId?: string | null
-        activeWorkspaceExecutionHostId?: ExecutionHostId | null
-      }
+    | { activeWorkspaceKey?: string | null; activeWorktreeId?: string | null }
     | null
     | undefined
-): ActiveWorkspaceFocus | null {
-  const workspaceKey = getActiveSidebarWorkspaceId(
+): string | null {
+  return getActiveSidebarWorkspaceId(
     session?.activeWorkspaceKey ?? null,
     session?.activeWorktreeId ?? null
   )
+}
+
+/** The workspace the stored session focuses, with the host it runs on. */
+export function activeSessionFocus(
+  session:
+    | (NonNullable<Parameters<typeof activeSessionWorkspaceId>[0]> & {
+        activeWorkspaceExecutionHostId?: ExecutionHostId | null
+      })
+    | null
+    | undefined
+): ActiveWorkspaceFocus | null {
+  const workspaceKey = activeSessionWorkspaceId(session)
   if (!workspaceKey) {
     return null
   }
   const hostId = session?.activeWorkspaceExecutionHostId ?? undefined
   return hostId ? { hostId, workspaceKey } : { workspaceKey }
+}
+
+/** A call naming no workspace searches the focused one, then every workspace (null). */
+export function terminalSearchScopes(
+  targetWorktreeId: string | null,
+  session: Parameters<typeof activeSessionWorkspaceId>[0]
+): (string | null)[] {
+  const focused = targetWorktreeId ? null : activeSessionWorkspaceId(session)
+  return focused ? [focused, null] : [targetWorktreeId]
+}
+
+/** "Every workspace" (null) leaves out teammates' own lists in a shared agent's Home. */
+export function inSearchScope(worktreeId: string, scope: string | null): boolean {
+  return scope ? worktreeId === scope : windowOwns(worktreeId)
 }
 
 /**

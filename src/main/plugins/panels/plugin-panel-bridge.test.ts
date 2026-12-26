@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { PLUGIN_EVENT_PAYLOAD_SCHEMAS } from '../../../shared/plugins/events/plugin-events'
+import { PLUGIN_EVENT_PAYLOAD_SCHEMAS } from '#shared/plugins/events/plugin-events'
 import type {
   PluginPanelCaller,
   PluginPanelPush
-} from '../../../shared/plugins/workers/plugin-panel-bridge-protocol'
+} from '#shared/plugins/workers/plugin-panel-bridge-protocol'
 import type { ValidDiscoveredPlugin } from '../discovery/plugin-discovery'
 import { testPluginManifest } from '../plugin-service.test-fixture'
 import type { PluginRuntimeDelegate } from '../workers/host-api/plugin-host-service-bindings'

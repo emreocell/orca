@@ -2,7 +2,7 @@ import {
   STRUCTURED_CLONE_MAX_DEPTH,
   STRUCTURED_CLONE_MAX_OBJECTS,
   type StructuredCloneRefusal
-} from '../../../shared/plugins/frames/plugin-panel-message-budget'
+} from '#shared/plugins/frames/plugin-panel-message-budget'
 
 export function panelRefusalReason(reason: StructuredCloneRefusal | null): string | null {
   switch (reason) {

@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { PluginEventName } from '../../../shared/plugins/contributions/plugin-event-contribution'
-import { LOCAL_EXECUTION_HOST_ID } from '../../../shared/execution-host/execution-host'
-import { PLUGIN_EVENT_PAYLOAD_SCHEMAS } from '../../../shared/plugins/events/plugin-events'
-import type { WindowWorkspaceRef } from '../../../shared/window-ownership/window-claims'
+import type { PluginEventName } from '#shared/plugins/contributions/plugin-event-contribution'
+import { LOCAL_EXECUTION_HOST_ID } from '#shared/execution-host/execution-host'
+import { PLUGIN_EVENT_PAYLOAD_SCHEMAS } from '#shared/plugins/events/plugin-events'
+import type { WindowWorkspaceRef } from '#shared/window-ownership/window-claims'
 import type { PluginRuntimeDelegate } from '../workers/host-api/plugin-host-service-bindings'
 import { pluginRuntimeDelegate, watchPluginWorkspaceContext } from './plugin-runtime-binding'
 
@@ -28,6 +28,7 @@ describe('pluginRuntimeDelegate', () => {
     )
     const runtime = {
       resolveActiveWorktreeContext: resolve,
+      requireStore: () => ({ getSettings: () => ({}) }),
       windowOwnership: {
         activeWorkspaceOf: (windowKey: string): WindowWorkspaceRef | null =>
           windowKey === 'window-b'

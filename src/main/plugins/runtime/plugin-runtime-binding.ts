@@ -1,6 +1,7 @@
 import type { PluginEventName } from '../../../shared/plugins/contributions/plugin-event-contribution'
 import { toWireWorkspaceId } from '../../runtime/session-tabs/person/person-workspace-target'
 import type { AgentStatusOrchestrationContext } from '../../../shared/agent-status/contracts/agent-status-types'
+import type { NotificationSettings } from '../../../shared/notifications/notification-settings-types'
 import { savedWorkspaceCatalog } from '../../persistence/profile-save-domains'
 import type { PluginAgentStatusChangedPayload } from '../../../shared/plugins/events/plugin-events'
 import { PLUGIN_WORKSPACE_TERMINAL_LIMIT } from '../../../shared/plugins/workers/plugin-host-api-workspace-context'
@@ -18,7 +19,7 @@ import { pluginRuntimeRpc } from './plugin-runtime-rpc'
 import type { DispatcherOptions } from '../../runtime/rpc/dispatcher'
 import { DEFAULT_RPC_DISPATCH_CONFIG } from '../../runtime/rpc/methods/eager-rpc-method-registry'
 import type { PluginRuntimeRpc } from '../workers/host-api/plugin-host-runtime-call'
-import type { WindowWorkspaceRef } from '../../../shared/window-ownership/window-claims'
+import type { WindowWorkspaceRef } from '#shared/window-ownership/window-claims'
 import { pluginFrameWindowOf } from './plugin-frame-window'
 import {
   pluginWorkspaceTerminal,
@@ -54,6 +55,7 @@ type RuntimeDelegateSource = Omit<
     workspace?: WindowWorkspaceRef | null
   ): ReturnType<PluginRuntimeDelegate['resolveActiveWorktreeContext']>
   windowOwnership: { activeWorkspaceOf(windowKey: string): WindowWorkspaceRef | null }
+  requireStore(): { getSettings(): { notifications?: NotificationSettings } }
 }
 
 type PluginAgentTask = Pick<AgentStatusOrchestrationContext, 'taskTitle' | 'dispatchStatus'>
@@ -109,7 +111,11 @@ export function pluginRuntimeDelegate(
         : runtime.resolveActiveWorktreeContext(),
     listTerminals: (...args) => runtime.listTerminals(...args),
     sendTerminal: (...args) => runtime.sendTerminal(...args),
-    dispatchPluginNotification: (input) => runtime.dispatchPluginNotification(input),
+    // Under the notifications switch, as an owner notice is: off reaches neither the desktop nor phones.
+    dispatchPluginNotification: async (input) =>
+      runtime.requireStore().getSettings().notifications?.enabled === false
+        ? { delivered: false }
+        : runtime.dispatchPluginNotification(input),
     listAgentStatuses: agentStatuses,
     listAgentTaskTitles: pluginAgentTaskTitles(() => runtime.listAgentTasksByPaneKey())
   }
