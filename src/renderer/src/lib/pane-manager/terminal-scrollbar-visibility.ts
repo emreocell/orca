@@ -1,5 +1,5 @@
 import type { Terminal } from '@xterm/xterm'
-import { normalizeTerminalScrollbarWidth } from '../../../../shared/terminal/appearance/terminal-scroll-settings'
+import { normalizeTerminalScrollbarWidth } from '#shared/terminal/appearance/terminal-scroll-settings'
 
 const ALWAYS_VISIBLE_ATTRIBUTE = 'data-terminal-scrollbar-always-visible'
 

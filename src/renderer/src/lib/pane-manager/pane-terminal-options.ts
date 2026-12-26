@@ -1,5 +1,5 @@
 import type { ITerminalInitOnlyOptions, ITerminalOptions } from '@xterm/xterm'
-import { DEFAULT_TERMINAL_SCROLLBAR_WIDTH } from '../../../../shared/terminal/appearance/terminal-scroll-settings'
+import { DEFAULT_TERMINAL_SCROLLBAR_WIDTH } from '#shared/terminal/appearance/terminal-scroll-settings'
 import { DESKTOP_TERMINAL_SCROLLBACK_ROWS_DEFAULT } from '../../../../shared/terminal/replay/terminal-scrollback-policy'
 import { LIGHT_BG_MIN_CONTRAST } from '../../../../shared/terminal-themes/terminal-contrast-correction'
 
